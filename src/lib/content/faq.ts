@@ -6,7 +6,7 @@ const allGeneralFaq: FaqItem[] = [
   {
     question: "Dans quelles communes intervenez-vous ?",
     answer:
-      `À ${businessInfo.city} et ses alentours : Montpellier, Pérols, Carnon, Palavas-les-Flots et La Grande-Motte. Votre commune n'est pas dans la liste ? Appelez, on vous dit tout de suite si c'est possible.`,
+      `À Montpellier, Lattes, Pérols, Carnon, Palavas-les-Flots et La Grande-Motte. Les urgences sont prises en charge partout, sauf à Montpellier. Votre commune n'est pas dans la liste ? Appelez, on vous dit tout de suite si c'est possible.`,
   },
   {
     question: "Quel est votre délai d'intervention ?",
@@ -17,8 +17,8 @@ const allGeneralFaq: FaqItem[] = [
   },
   {
     question: "Combien coûte une intervention ?",
-    answer: isConfirmed(businessInfo.priceFrom)
-      ? `Nos interventions démarrent à partir de ${businessInfo.priceFrom} €. Le tarif exact dépend du service concerné et de la situation constatée sur place ; les facteurs qui influencent le prix sont détaillés sur chaque page service.`
+    answer: isConfirmed(businessInfo.repairPriceFrom)
+      ? `Les dépannages et interventions rapides démarrent à partir de ${businessInfo.repairPriceFrom} €. Le prix exact vous est annoncé avant l'intervention.`
       : TO_CONFIRM,
   },
   {

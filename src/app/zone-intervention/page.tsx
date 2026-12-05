@@ -4,10 +4,12 @@ import { Container } from "@/components/layout/Container";
 import { Hero } from "@/components/marketing/Hero";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ZoneSection } from "@/components/marketing/ZoneSection";
-import { zones } from "@/lib/content/business";
+import { GoogleMap } from "@/components/marketing/GoogleMap";
+import { businessInfo, zones } from "@/lib/content/business";
+import { getGooglePlace, getMapEmbedUrl } from "@/lib/google/place";
 
 export const metadata: Metadata = {
-  title: "Plombier à Lattes, Pérols, Carnon, Palavas",
+  title: "Plombier Montpellier, Lattes, Pérols, Carnon",
   description:
     "Plombier chauffagiste basé à Lattes : on intervient à Montpellier, Pérols, Carnon, Palavas-les-Flots et La Grande-Motte. Votre commune n'y est pas ? Appelez.",
   alternates: { canonical: "/zone-intervention" },
@@ -20,12 +22,14 @@ const zoneServices = [
   { href: "/entretien", label: "Entretien", detail: "Contrôle des canalisations, des sanitaires et du chauffe-eau" },
 ];
 
-export default function ZoneInterventionPage() {
+export default async function ZoneInterventionPage() {
+  const { mapsUrl } = await getGooglePlace();
+
   return (
     <>
       <Hero
         eyebrow="Zone d'intervention"
-        title="Plombier à Lattes et ses alentours : où on intervient"
+        title="Plombier à Montpellier et alentours : où on intervient"
         description="Basé à Lattes, on intervient à Montpellier et sur le littoral proche. Votre commune n'est pas listée ? Appelez, on vous répond tout de suite."
       />
 
@@ -36,12 +40,19 @@ export default function ZoneInterventionPage() {
             <ZoneSection key={zone.name} zone={zone} />
           ))}
         </div>
+        <div className="mt-8">
+          <GoogleMap
+            embedUrl={getMapEmbedUrl()}
+            mapsUrl={mapsUrl}
+            title={`${businessInfo.tradeName} sur Google Maps`}
+          />
+        </div>
       </Container>
 
       <Container className="pb-16 pt-4 sm:pb-20">
         <SectionHeading
           title="Ce qu'on fait dans ces communes"
-          description="Où que vous soyez dans la zone, c'est le même artisan qui se déplace, pour les mêmes interventions."
+          description="Où que vous soyez dans la zone, c'est le même artisan qui se déplace. Seule exception : pas d'intervention d'urgence à Montpellier."
         />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {zoneServices.map((service) => (
